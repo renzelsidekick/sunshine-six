@@ -1,0 +1,22 @@
+name: Unpack app zip (one time)
+on:
+  push:
+    paths: ['**.zip', '.github/workflows/unpack.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip, clean up, commit
+        run: |
+          shopt -s nullglob
+          for z in *.zip; do unzip -o "$z" -x '__MACOSX/*'; git rm -q "$z"; done
+          git rm -q .github/workflows/unpack.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack Sunshine Six app files"
+          git push
