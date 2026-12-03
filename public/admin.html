@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunshine Six Admin | Studio Pilates Maroochydore</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1f1a">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  body { background: var(--cream); }
+  .shell { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
+  .side { background: var(--espresso); z-index: 30; color: var(--sand); padding: 22px 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .side .brand { font-family: var(--display); font-style: italic; font-weight: 700; font-size: 26px; color: #fff; padding: 0 10px; line-height: 1; }
+  .side .brand span { color: #e9a27f; }
+  .side .sub { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--sand-3); padding: 6px 10px 18px; font-weight: 700; }
+  .side a { display: flex; justify-content: space-between; align-items: center; color: var(--sand-2); text-decoration: none; padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+  .side a:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .side a.active { background: var(--terra); color: #fff; }
+  .side a .n { background: #e9a27f; color: var(--espresso); border-radius: 99px; font-size: 11px; font-weight: 800; padding: 1px 8px; }
+  .side .who { margin-top: 18px; padding: 12px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12.5px; }
+  .side .who button { all: unset; cursor: pointer; color: #e9a27f; font-weight: 700; }
+  .content { padding: 28px 32px 80px; min-width: 0; }
+  .topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .topbar h1 { font-style: italic; margin: 0; font-size: 34px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--paper); }
+  table.t th { text-align: left; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 800; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--sand); position: sticky; top: 0; white-space: nowrap; }
+  table.t td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t tr.click { cursor: pointer; }
+  table.t tr.click:hover td { background: #fff8f2; }
+  .tbl { border: 1px solid var(--line); border-radius: 14px; overflow: auto; max-height: 70vh; box-shadow: var(--shadow); }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .filters input, .filters select { width: auto; min-width: 160px; padding: 9px 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .sub-card { display: grid; grid-template-columns: 160px 1fr; gap: 16px; }
+  .sub-card .ph { background: var(--sand); border-radius: 12px; min-height: 120px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .sub-card .ph img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+  .hbar { display: grid; grid-template-columns: 180px 1fr 90px; gap: 12px; align-items: center; margin: 10px 0; font-size: 14px; }
+  .pending-int { border: 1.5px dashed var(--sand-3); background: var(--cream); }
+  .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--espresso); }
+  .src { font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; }
+  .src.import { background: #e3ead9; color: #5f7a52; } .src.sync { background: #dfe7f0; color: #3d5a7a; } .src.manual { background: var(--warn-soft); color: #8a6420; } .src.demo { background: var(--sand); color: var(--muted); }
+  .print-card { page-break-inside: avoid; }
+  @media (max-width: 700px) {
+    .topbar h1 { font-size: 26px; }
+    .topbar .row { width: 100%; }
+    .topbar select { width: 100% !important; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tile .v { font-size: 24px; }
+    .filters input, .filters select { width: 100%; min-width: 0; }
+    table.t { font-size: 12.5px; }
+    table.t td, table.t th { padding: 8px; }
+    .grid[style*="1.5fr"] { grid-template-columns: 1fr !important; }
+    .side a { font-size: 13px; padding: 8px 11px; }
+  }
+  @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } .side { position: sticky; top: 0; height: auto; display: flex; overflow-x: auto; gap: 4px; padding: 10px; } .side .brand, .side .sub, .side .who { display: none; } .side a { white-space: nowrap; } .content { padding: 20px 14px 60px; } .sub-card { grid-template-columns: 1fr; } .hbar { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+</head>
+<body>
+<div id="root"><div class="loading"><div class="spinner"></div>Loading…</div></div>
+<script src="/shared.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>
